@@ -1,0 +1,60 @@
+cabal-version:      3.0
+name:               haskell-fundamentals
+version:            0.1.0.0
+synopsis:           Small, typed FP modules — pattern matching, guards, list comprehensions, Maybe
+description:
+  A selection of idiomatic Haskell modules originally written for
+  CS 4550 (Programming Languages) and polished into a Cabal library
+  with hspec tests and a small CLI demo.
+license:            MIT
+license-file:       LICENSE
+author:             Shawn Werber
+maintainer:         jake@elevation.tech
+copyright:          2026 Shawn Werber
+category:           Education
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md, README.md
+tested-with:        GHC == 9.12.2
+
+common warnings
+    ghc-options:      -Wall -Wcompat -Widentities -Wincomplete-record-updates
+                      -Wincomplete-uni-patterns -Wmissing-export-lists
+                      -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+
+library
+    import:           warnings
+    exposed-modules:  Numeric.Factorial
+                    , Numeric.Factors
+                    , Lists.Merge
+                    , Lists.Quicksort
+                    , Lists.Union
+                    , Geometry.Slope
+    hs-source-dirs:   src
+    build-depends:    base                  >= 4.18 && < 5
+    default-language: Haskell2010
+
+executable guess
+    import:           warnings
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    build-depends:    base                  >= 4.18 && < 5
+                    , random                ^>= 1.2
+    default-language: Haskell2010
+
+test-suite haskell-fundamentals-test
+    import:           warnings
+    type:             exitcode-stdio-1.0
+    main-is:          Spec.hs
+    hs-source-dirs:   test
+    build-depends:    base                  >= 4.18 && < 5
+                    , haskell-fundamentals
+                    , hspec                 ^>= 2.11
+                    , QuickCheck            ^>= 2.14
+    build-tool-depends: hspec-discover:hspec-discover ^>= 2.11
+    other-modules:    Numeric.FactorialSpec
+                    , Numeric.FactorsSpec
+                    , Lists.MergeSpec
+                    , Lists.QuicksortSpec
+                    , Lists.UnionSpec
+                    , Geometry.SlopeSpec
+    default-language: Haskell2010
